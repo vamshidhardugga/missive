@@ -1,0 +1,17 @@
+[package]
+name = "missive"
+version = "0.0.0"
+edition = "2024"
+description = "Confirms subscribers and delivers email newsletter issues"
+repository = "https://github.com/vamshidhardugga/missive"
+license = "MIT"
+
+[profile.release]
+codegen-units = 1
+lto = "fat"
+opt-level = 3
+strip = true
+
+[dependencies]
+axum = { version = "0.8.9" }
+tokio = { version = "1.54.1", features = ["macros", "net", "rt-multi-thread"] }
