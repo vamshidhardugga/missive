@@ -6,6 +6,13 @@ description = "Confirms subscribers and delivers email newsletter issues"
 repository = "https://github.com/vamshidhardugga/missive"
 license = "MIT"
 
+[[bin]]
+name = "missive"
+path = "src/main.rs"
+
+[lib]
+path = "src/lib.rs"
+
 [profile.release]
 codegen-units = 1
 lto = "fat"
@@ -15,3 +22,6 @@ strip = true
 [dependencies]
 axum = { version = "0.8.9" }
 tokio = { version = "1.54.1", features = ["macros", "net", "rt-multi-thread"] }
+
+[dev-dependencies]
+tower = { version = "0.5.3", features = ["util"] }
